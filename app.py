@@ -13,7 +13,8 @@ from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timedelta, timezone
 from models import Service, Ticket, User, db
-from queries import (daily_summary, left_by_service_day, queue_position, services_today, waiting_list)
+from queries import (call_next as call_next_ticket, daily_summary, left_by_service_day,
+                     queue_position, services_today, waiting_list)
 
 load_dotenv()
 
@@ -201,20 +202,11 @@ STAFF_ACTIONS = {"serve": "served", "no-show": "no-show"}
 @app.post("/staff/call-next")
 def call_next():
     service_id = request.form.get("service_id", type=int)
-    stmt = (db.select(Ticket)
-            .where(Ticket.status == "waiting")
-            .order_by(Ticket.created_at)
-            .limit(1))
-    if service_id:
-        stmt = stmt.where(Ticket.service_id == service_id)
-    nxt = db.session.scalar(stmt)
-    if nxt is None:
-        flash("No one is waiting.", "warning")
+    t = call_next_ticket(service_id) if service_id else None
+    if t is None:
+        flash("No one is waiting for that service.", "warning")
     else:
-        nxt.status = "called"
-        nxt.called_at = func.now()  # the database fills in the time
-        db.session.commit()
-        flash(f"Calling ticket #{nxt.id} ({nxt.user.name}).", "info")
+        flash(f"Calling ticket #{t.id} ({t.user.name}).", "info")
     return redirect(url_for("staff_dashboard", service_id=service_id))
 
 

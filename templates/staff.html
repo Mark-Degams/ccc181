@@ -8,10 +8,26 @@
 </div>
 
 <form method="post" action="{{ url_for('call_next') }}" class="mb-3">
-  <input type="hidden" name="service_id" value="{{ selected or '' }}">
-  <button type="submit" class="btn btn-primary btn-lg w-100">
-    Call next{% if selected %} ({{ selected_service.name }}){% endif %}
-  </button>
+{% if selected %}
+  <form method="post" action="{{ url_for('call_next') }}" class="mb-3">
+    <input type="hidden" name="service_id" value="{{ selected }}">
+    <button type="submit" class="btn btn-primary btn-lg w-100">
+      Call next ({{ selected_service.name }})
+    </button>
+  </form>
+{% else %}
+  <p class="fw-semibold mb-1">Call next:</p>
+  <div class="row row-cols-1 row-cols-md-3 g-2 mb-3">
+    {% for s in services %}
+      <div class="col">
+        <form method="post" action="{{ url_for('call_next') }}">
+          <input type="hidden" name="service_id" value="{{ s.id }}">
+          <button type="submit" class="btn btn-primary w-100">{{ s.name }}</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
 </form>
 
 <ul class="nav nav-pills mb-3">
