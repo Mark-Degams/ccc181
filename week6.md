@@ -134,10 +134,10 @@ Update your issue with the requirement IDs, and in `docs/requirements.md` mark t
 
 **Checkpoint 1**
 
-- [ ] `docs/week6/plan.md` has the questions table (including one report for your staff persona) and the endpoint table.
-- [ ] Every row is linked to a requirement ID.
-- [ ] Your endpoint table includes your setting's own resource.
-- [ ] Committed: `git commit -m "Plan Week 6 queries and API (#<issue>)"`
+- [x] `docs/week6/plan.md` has the questions table (including one report for your staff persona) and the endpoint table.
+- [x] Every row is linked to a requirement ID.
+- [x] Your endpoint table includes your setting's own resource.
+- [x] Committed: `git commit -m "Plan Week 6 queries and API (#<issue>)"`
 
 ---
 
@@ -208,10 +208,10 @@ Reload the dashboard and count the `SELECT` statements again: there should be on
 
 **Checkpoint 2**
 
-- [ ] `queries.py` has the join query, with named parameters and no f-strings.
-- [ ] The dashboard shows the same rows as before, using one query for the queue.
-- [ ] In `docs/week6/queries.md`, you recorded the number of `SELECT` statements before and after, and the row-count check.
-- [ ] Committed.
+- [x] `queries.py` has the join query, with named parameters and no f-strings.
+- [x] The dashboard shows the same rows as before, using one query for the queue.
+- [x] In `docs/week6/queries.md`, you recorded the number of `SELECT` statements before and after, and the row-count check.
+- [x] Committed.
 
 ---
 

@@ -49,7 +49,7 @@
           <p class="display-4 fw-bold mb-0">#{{ t.id }}</p>
           <span class="badge text-bg-success">Called</span>
         </div>
-        <p class="mb-3">{{ t.user.name }} · {{ t.service.name }} · party of {{ t.party_size }}</p>
+        <p class="mb-3">{{ t.person }} · {{ t.service }} · party of {{ t.party_size }}</p>
         <div class="d-grid gap-2 d-sm-flex">
           <form method="post"
                 action="{{ url_for('staff_action', ticket_id=t.id, action='serve') }}">
@@ -96,8 +96,8 @@
       {% for t in waiting %}
       <tr>
         <th scope="row">{{ t.id }}</th>
-        <td>{{ t.user.name }}</td>
-        <td>{{ t.service.name }}</td>
+        <td>{{ t.person }}</td>
+        <td>{{ t.service }}</td>
         <td>{{ t.party_size }}</td>
         <td>{{ t.created_at|local }}</td>
         <td>
