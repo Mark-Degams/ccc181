@@ -457,10 +457,10 @@ Keep transactions **short**: locks are held until `commit()`, so never wait for 
 
 **Checkpoint 5**
 
-- [ ] Call next uses `with_for_update(skip_locked=True)` and calls the oldest waiting ticket for the chosen service.
-- [ ] `docs/week6/concurrency.md` shows the two-terminal test: what happened with `FOR UPDATE`, and what happened with `SKIP LOCKED`, with screenshots or copied output.
-- [ ] `concurrency.md` describes the race in your own setting and how your app prevents it.
-- [ ] Committed.
+- [x] Call next uses `with_for_update(skip_locked=True)` and calls the oldest waiting ticket for the chosen service.
+- [x] `docs/week6/concurrency.md` shows the two-terminal test: what happened with `FOR UPDATE`, and what happened with `SKIP LOCKED`, with screenshots or copied output.
+- [x] `concurrency.md` describes the race in your own setting and how your app prevents it.
+- [x] Committed.
 
 ---
 
@@ -558,10 +558,10 @@ flask --app app seed
 
 **Checkpoint 6**
 
-- [ ] `docs/week6/performance.md` has the full `EXPLAIN ANALYZE` output before and after, and your comparison.
-- [ ] The after plan uses your index.
-- [ ] The indexes are in a committed migration, and the rebuild from scratch works.
-- [ ] Committed.
+- [x] `docs/week6/performance.md` has the full `EXPLAIN ANALYZE` output before and after, and your comparison.
+- [x] The after plan uses your index.
+- [x] The indexes are in a committed migration, and the rebuild from scratch works.
+- [x] Committed.
 
 ---
 
