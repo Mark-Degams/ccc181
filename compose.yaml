@@ -3,9 +3,9 @@ services:
     image: postgres:17
     container_name: cinemaq-db
     environment:
-      POSTGRES_USER: cq_name
-      POSTGRES_PASSWORD: cq_password
-      POSTGRES_DB: cq_db
+      POSTGRES_USER: cinemaq
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: cinemaq
     ports:
       - "5433:5432"
     volumes:

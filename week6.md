@@ -271,10 +271,10 @@ In `ticket.html`, show *"You are number {{ position }} of {{ in_line }} in line"
 
 **Checkpoint 3**
 
-- [ ] My place shows the position and the number in line, from the window function.
-- [ ] Positions are counted per service, and served or left tickets are not counted.
-- [ ] The auto-refresh still works with the new JSON fields.
-- [ ] Committed.
+- [x] My place shows the position and the number in line, from the window function.
+- [x] Positions are counted per service, and served or left tickets are not counted.
+- [x] The auto-refresh still works with the new JSON fields.
+- [x] Committed.
 
 ---
 

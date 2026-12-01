@@ -13,7 +13,7 @@ from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timedelta, timezone
 from models import Service, Ticket, User, db
-from queries import waiting_list
+from queries import queue_position, waiting_list
 
 load_dotenv()
 
@@ -52,18 +52,19 @@ def index():
 @app.get("/queue/<int:ticket_id>")
 def ticket(ticket_id):
     t = db.get_or_404(Ticket, ticket_id)
-    ahead = people_ahead(t)
-    wait, eta = estimate(t, ahead)
+    position, in_line = queue_position(t.id)
+    wait, eta = estimate(t, ahead_of(position))
     return render_template("ticket.html", ticket=t, service=t.service,
-                           ahead=ahead, wait_minutes=wait, eta=eta)
+                           position=position, in_line=in_line,
+                           wait_minutes=wait, eta=eta)
 
 
 @app.get("/queue/<int:ticket_id>/status.json")
 def ticket_status(ticket_id):
     t = db.get_or_404(Ticket, ticket_id)
-    ahead = people_ahead(t)
-    wait, eta = estimate(t, ahead)
-    return {"status": t.status, "ahead": ahead,
+    position, in_line = queue_position(t.id)
+    wait, eta = estimate(t, ahead_of(position))
+    return {"status": t.status, "position": position, "in_line": in_line,
             "wait_minutes": wait, "eta": clock_text(eta)}
 
 
@@ -91,14 +92,9 @@ def clock_text(value):
     return value.astimezone(PH_TIME).strftime("%I:%M %p").lstrip("0")
 
 
-def people_ahead(t):
-    """Count tickets still waiting for the same service that joined before t."""
-    stmt = (db.select(func.count())
-            .select_from(Ticket)
-            .where(Ticket.service_id == t.service_id,
-                   Ticket.status == "waiting",
-                   Ticket.created_at < t.created_at))
-    return db.session.scalar(stmt)
+def ahead_of(position):
+    """People ahead of a ticket, from its window-function position (None if not waiting)."""
+    return position - 1 if position else 0
 
 
 def minutes_per_person(service):
