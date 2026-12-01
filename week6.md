@@ -693,10 +693,10 @@ Try them in your browser: `http://127.0.0.1:5000/api/v1/services`, `/api/v1/tick
 
 **Checkpoint 7**
 
-- [ ] The three read endpoints return JSON, with the list filtered, limited and in a stable order.
-- [ ] A missing ticket, a wrong URL under `/api/v1`, and a wrong method all return JSON errors in the same shape.
-- [ ] Your HTML pages still show Flask's normal error pages.
-- [ ] Committed.
+- [x] The three read endpoints return JSON, with the list filtered, limited and in a stable order.
+- [x] A missing ticket, a wrong URL under `/api/v1`, and a wrong method all return JSON errors in the same shape.
+- [x] Your HTML pages still show Flask's normal error pages.
+- [x] Committed.
 
 ---
 
@@ -803,12 +803,12 @@ def api_call_next(service_id):
 
 **Checkpoint 8**
 
-- [ ] `POST /api/v1/tickets` returns 201 with a `Location` header, 422 with field errors for bad values, and 400 for a body that is not JSON.
-- [ ] `PATCH` follows your allowed status changes and returns 409 for a change that is not allowed.
-- [ ] `DELETE` returns 204, then 404 if you try again.
-- [ ] Call next through the API uses the same locking query as the web page.
-- [ ] Your setting's own resource has a list endpoint and at least one endpoint that changes data.
-- [ ] Committed.
+- [x] `POST /api/v1/tickets` returns 201 with a `Location` header, 422 with field errors for bad values, and 400 for a body that is not JSON.
+- [x] `PATCH` follows your allowed status changes and returns 409 for a change that is not allowed.
+- [x] `DELETE` returns 204, then 404 if you try again.
+- [x] Call next through the API uses the same locking query as the web page.
+- [x] Your setting's own resource has a list endpoint and at least one endpoint that changes data.
+- [x] Committed.
 
 ---
 
