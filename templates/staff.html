@@ -103,6 +103,7 @@
         <td>
           {% if t.status == "waiting" %}
             <span class="badge text-bg-warning">Waiting</span>
+            {% if t.waiting_long %}<span class="badge text-bg-danger ms-1">Waiting long</span>{% endif %}
           {% else %}
             <span class="badge text-bg-success">Called</span>
           {% endif %}

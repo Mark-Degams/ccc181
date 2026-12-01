@@ -13,7 +13,7 @@ from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timedelta, timezone
 from models import Service, Ticket, User, db
-from queries import queue_position, waiting_list
+from queries import (daily_summary, left_by_service_day, queue_position, services_today, waiting_list)
 
 load_dotenv()
 
@@ -187,6 +187,12 @@ def staff_dashboard():
                            selected=service_id, selected_service=selected_service,
                            waiting_counts=waiting_counts,
                            total_waiting=sum(waiting_counts.values()))
+
+
+@app.get("/staff/reports")
+def staff_reports():
+    return render_template("reports.html", days=daily_summary(),
+                           services=services_today(), left=left_by_service_day())
 
 
 STAFF_ACTIONS = {"serve": "served", "no-show": "no-show"}

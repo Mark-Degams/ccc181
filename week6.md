@@ -383,11 +383,11 @@ A query that returns plausible numbers is not necessarily correct. Use a tiny da
 
 **Checkpoint 4**
 
-- [ ] The Reports page shows the daily summary and today by service, and lists services with zero tickets.
-- [ ] The dashboard flags tickets waiting longer than average.
-- [ ] Your staff persona's own report is on the Reports page.
-- [ ] `docs/week6/queries.md` has the SQL of each query and the expected-versus-actual table, and every row matches.
-- [ ] Committed.
+- [x] The Reports page shows the daily summary and today by service, and lists services with zero tickets.
+- [x] The dashboard flags tickets waiting longer than average.
+- [x] Your staff persona's own report is on the Reports page.
+- [x] `docs/week6/queries.md` has the SQL of each query and the expected-versus-actual table, and every row matches.
+- [x] Committed.
 
 ---
 
