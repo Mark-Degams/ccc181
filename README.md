@@ -6,6 +6,10 @@ CinemaTicketQ is a queue management system for a cinema ticket booth in a mall. 
 
 What CinemaTicketQ must do, with IDs, priorities and the MVP: [docs/requirements.md](docs/requirements.md)
 
+## API
+
+Every endpoint with parameters and real request/response examples: [docs/api.md](docs/api.md)
+
 ## Project structure
 
 ```
