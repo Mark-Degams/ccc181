@@ -77,4 +77,4 @@ What happened: Terminal 2 did **not** wait. It skipped the locked ticket 5 and r
 
 ## 4. The same kind of race in my own setting
 
-(your section: see below)
+In the `join()` route, two phones can join with the same new email at the same moment. Both requests look for a user with that email, both find none, and both try to insert a new user. The `UNIQUE` constraint on `users.email` is what protects this: PostgreSQL accepts the first insert and rejects the second with an `IntegrityError`, so there are never two users with the same email. The route catches the error, rolls back, and shows "Something went wrong saving your ticket. Please try again." (HTTP 409). On the retry the user already exists, so the ticket is created normally. This race is protected by the UNIQUE constraint only, not by a row lock, because there is no row to lock yet when both requests look for the user. Call next, in contrast, is protected by a row lock (`FOR UPDATE SKIP LOCKED`).

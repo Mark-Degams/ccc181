@@ -26,6 +26,10 @@ app.config["SQLALCHEMY_ECHO"] = os.environ.get("SQLALCHEMY_ECHO") == "1"
 db.init_app(app)
 migrate = Migrate(app, db)
 
+from api import api
+
+app.register_blueprint(api)
+
 
 @app.cli.command("seed")
 def seed():
