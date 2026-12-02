@@ -13,6 +13,8 @@ from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 from datetime import datetime, timedelta, timezone
 from models import Service, Ticket, User, db
+from queries import (call_next as call_next_ticket, daily_summary, left_by_service_day,
+                     queue_position, services_today, waiting_list)
 
 load_dotenv()
 
@@ -23,6 +25,10 @@ app.config["SQLALCHEMY_ECHO"] = os.environ.get("SQLALCHEMY_ECHO") == "1"
 
 db.init_app(app)
 migrate = Migrate(app, db)
+
+from api import api
+
+app.register_blueprint(api)
 
 
 @app.cli.command("seed")
@@ -51,18 +57,19 @@ def index():
 @app.get("/queue/<int:ticket_id>")
 def ticket(ticket_id):
     t = db.get_or_404(Ticket, ticket_id)
-    ahead = people_ahead(t)
-    wait, eta = estimate(t, ahead)
+    position, in_line = queue_position(t.id)
+    wait, eta = estimate(t, ahead_of(position))
     return render_template("ticket.html", ticket=t, service=t.service,
-                           ahead=ahead, wait_minutes=wait, eta=eta)
+                           position=position, in_line=in_line,
+                           wait_minutes=wait, eta=eta)
 
 
 @app.get("/queue/<int:ticket_id>/status.json")
 def ticket_status(ticket_id):
     t = db.get_or_404(Ticket, ticket_id)
-    ahead = people_ahead(t)
-    wait, eta = estimate(t, ahead)
-    return {"status": t.status, "ahead": ahead,
+    position, in_line = queue_position(t.id)
+    wait, eta = estimate(t, ahead_of(position))
+    return {"status": t.status, "position": position, "in_line": in_line,
             "wait_minutes": wait, "eta": clock_text(eta)}
 
 
@@ -90,14 +97,9 @@ def clock_text(value):
     return value.astimezone(PH_TIME).strftime("%I:%M %p").lstrip("0")
 
 
-def people_ahead(t):
-    """Count tickets still waiting for the same service that joined before t."""
-    stmt = (db.select(func.count())
-            .select_from(Ticket)
-            .where(Ticket.service_id == t.service_id,
-                   Ticket.status == "waiting",
-                   Ticket.created_at < t.created_at))
-    return db.session.scalar(stmt)
+def ahead_of(position):
+    """People ahead of a ticket, from its window-function position (None if not waiting)."""
+    return position - 1 if position else 0
 
 
 def minutes_per_person(service):
@@ -176,12 +178,7 @@ def join():
 @app.get("/staff")
 def staff_dashboard():
     service_id = request.args.get("service_id", type=int)
-    stmt = (db.select(Ticket)
-            .where(Ticket.status.in_(["waiting", "called"]))
-            .order_by(Ticket.created_at))
-    if service_id:
-        stmt = stmt.where(Ticket.service_id == service_id)
-    queue = db.session.scalars(stmt).all()
+    queue = waiting_list(service_id)
 
     services = all_services()
     counts = dict(db.session.execute(
@@ -197,26 +194,23 @@ def staff_dashboard():
                            total_waiting=sum(waiting_counts.values()))
 
 
+@app.get("/staff/reports")
+def staff_reports():
+    return render_template("reports.html", days=daily_summary(),
+                           services=services_today(), left=left_by_service_day())
+
+
 STAFF_ACTIONS = {"serve": "served", "no-show": "no-show"}
 
 
 @app.post("/staff/call-next")
 def call_next():
     service_id = request.form.get("service_id", type=int)
-    stmt = (db.select(Ticket)
-            .where(Ticket.status == "waiting")
-            .order_by(Ticket.created_at)
-            .limit(1))
-    if service_id:
-        stmt = stmt.where(Ticket.service_id == service_id)
-    nxt = db.session.scalar(stmt)
-    if nxt is None:
-        flash("No one is waiting.", "warning")
+    t = call_next_ticket(service_id) if service_id else None
+    if t is None:
+        flash("No one is waiting for that service.", "warning")
     else:
-        nxt.status = "called"
-        nxt.called_at = func.now()  # the database fills in the time
-        db.session.commit()
-        flash(f"Calling ticket #{nxt.id} ({nxt.user.name}).", "info")
+        flash(f"Calling ticket #{t.id} ({t.user.name}).", "info")
     return redirect(url_for("staff_dashboard", service_id=service_id))
 
 

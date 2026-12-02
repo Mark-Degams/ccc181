@@ -33,10 +33,10 @@
               You left the queue.
             {% elif ticket.status in ("served", "no-show") %}
               This ticket is closed.
-            {% elif ahead == 0 %}
+            {% elif position == 1 %}
               You're next!
             {% else %}
-              {{ ahead }} {{ "person" if ahead == 1 else "people" }} ahead of you
+              You are number {{ position }} of {{ in_line }} in line
             {% endif %}
           </p>
 
@@ -75,8 +75,8 @@
     if (d.status === "called") return "Please go to the booth now.";
     if (d.status === "left") return "You left the queue.";
     if (d.status === "served" || d.status === "no-show") return "This ticket is closed.";
-    if (d.ahead === 0) return "You're next!";
-    return `${d.ahead} ${d.ahead === 1 ? "person" : "people"} ahead of you`;
+    if (d.position === 1) return "You're next!";
+    return `You are number ${d.position} of ${d.in_line} in line`;
   }
 
   async function refreshStatus() {
