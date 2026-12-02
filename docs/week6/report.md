@@ -8,7 +8,7 @@
 - **Student ID:** 2024-0664
 - **Section:** CCC181 - CS3B
 - **Date:** December 2, 2026
-- **Pull request:**
+- **Pull request:** https://github.com/Mark-Degams/ccc181/pull/6
 
 ## Plan
 
